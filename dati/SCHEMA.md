@@ -68,12 +68,41 @@ erDiagram
 - 6 eventi nel file dati/eventi.json.
 - 3 sedi nel file dati/sedi.json.
 
+
 ## 6. Aggiornamento dei dati
 
-Il responsabile del sito aggiorna direttamente i file JSON tramite Visual Studio Code, mantenendo gli identificativi univoci e verificando la corrispondenza tra gli eventi e le sedi. Le modifiche vengono salvate e pubblicate tramite GitHub.
+I dati del festival sono gestiti attraverso un documento Google Sheets chiamato "Segnale — Dati del festival".
+
+Il documento contiene tre schede:
+- eventi: contiene i sei eventi del festival.
+- sedi: contiene le tre sedi del festival.
+- notizie: contiene le notizie del Piemonte recuperate tramite un feed RSS di ANSA.
+
+Ogni scheda è pubblicata sul web in formato CSV.
+
+Il responsabile del progetto può modificare direttamente le celle del foglio Google Sheets senza dover modificare il codice del sito o effettuare nuovi commit Git.
+
+Il sito recupera i dati pubblicati tramite JavaScript e la funzione fetch.
+
+I file JSON originali sono conservati nella repository come riferimento.
 
 ## 7. Visualizzazione nella pagina
 
-La pagina programma.html mostra le sei schede degli eventi generate tramite JavaScript a partire dai file JSON.
+La pagina programma.html mostra sei schede di eventi generate automaticamente tramite JavaScript.
 
-Ogni scheda presenta la data, l'orario, la categoria, il titolo, la descrizione, l'immagine e il nome della sede corrispondente.
+Il file programma.js recupera i dati CSV pubblicati da Google Sheets e li converte in oggetti JavaScript utilizzando la libreria Papa Parse.
+
+Ogni scheda presenta:
+- Data e orario.
+- Categoria.
+- Titolo e descrizione.
+- Immagine e testo alternativo.
+- Nome della sede corrispondente.
+
+La relazione tra gli eventi e le sedi viene mantenuta attraverso il campo sede_id.
+
+Se una sede non viene trovata, il programma mostra "Sede da definire".
+
+Se i dati non sono disponibili, viene visualizzato un messaggio di errore.
+
+Le modifiche effettuate nel foglio Google Sheets vengono visualizzate sul sito dopo l'aggiornamento dei dati pubblicati.

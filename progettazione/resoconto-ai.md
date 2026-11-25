@@ -89,3 +89,82 @@ di tutte le richieste del docente.
 - Ho ripristinato i dati originali dopo i test.
 - Ho organizzato la cartella progettazione con i file
   moodboard.pdf e resoconto-ai.md.
+
+## Sessione 2 · 25 novembre 2026
+
+### Preparazione dei dati CSV
+
+Ho chiesto all'AI di aiutarmi a continuare il progetto
+Segnale a partire dall'esercitazione precedente.
+
+L'AI mi ha guidato nella conversione dei file JSON
+in CSV, mantenendo i sei eventi, le tre sedi e
+la relazione attraverso il campo sede_id.
+
+Ho utilizzato i file CSV proposti e li ho inseriti
+nella cartella dati della repository.
+
+### Creazione del foglio Google Sheets
+
+Ho importato i file CSV in Google Sheets,
+creando le schede eventi e sedi.
+
+Ho aggiunto una terza scheda, notizie, utilizzando
+la formula IMPORTFEED proposta per recuperare
+le notizie dal feed RSS di ANSA Piemonte.
+
+Ho pubblicato le tre schede in formato CSV e
+recuperato i rispettivi collegamenti pubblici.
+
+### Collegamento del sito a Google Sheets
+
+Ho chiesto all'AI come modificare il programma
+per leggere i dati pubblicati su Google Sheets.
+
+L'AI mi ha proposto di utilizzare la libreria
+Papa Parse per convertire i CSV in oggetti JavaScript.
+
+Ho utilizzato il codice proposto, modificando
+programma.html e programma.js, e mantenendo
+lo stile grafico originale del sito.
+
+Ho verificato il caricamento delle richieste
+nella scheda Rete del browser.
+
+### Test e verifiche
+
+Ho effettuato diversi test per verificare
+il funzionamento del programma:
+
+- Modifica del nome di una sede direttamente
+  in Google Sheets, senza un nuovo commit Git.
+- Modifica di sede_id con un valore inesistente
+  e verifica del messaggio "Sede da definire".
+- Eliminazione temporanea dei dati di tre eventi
+  e verifica dell'aggiornamento delle schede.
+- Modifica dell'indirizzo CSV degli eventi
+  e verifica del messaggio di errore.
+
+Dopo ogni test ho ripristinato i dati originali.
+
+### Problemi incontrati e soluzioni
+
+Durante le verifiche, alcuni nomi delle sedi
+non corrispondevano agli eventi previsti.
+
+Con l'aiuto dell'AI ho controllato gli identificativi
+nei fogli eventi e sedi e corretto le associazioni.
+
+Gli aggiornamenti del foglio non erano sempre
+immediati a causa della cache dei CSV pubblicati.
+Ho verificato nuovamente il sito dopo
+l'aggiornamento dei dati.
+
+### Documentazione
+
+Ho aggiornato il file SCHEMA.md per descrivere
+il nuovo sistema di gestione dei dati attraverso
+Google Sheets, mantenendo lo schema Evento-Sede.
+
+L'AI mi ha fornito istruzioni passo dopo passo,
+che ho applicato e verificato durante il lavoro.
