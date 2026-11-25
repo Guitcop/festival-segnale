@@ -1,31 +1,59 @@
 
 const griglia = document.querySelector(".event-grid");
 
+// Link CSV pubblicati da Google Sheets
+const indirizzoEventi = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSE02_dbBHEq_uwr8SxnOp2wv_44OclEF9EY-tb1YossIU0jzD6TWYVmZYN--s8N6fIc9RALp6t5mze/pub?gid=483477551&single=true&output=csv";
+
+const indirizzoSedi = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSE02_dbBHEq_uwr8SxnOp2wv_44OclEF9EY-tb1YossIU0jzD6TWYVmZYN--s8N6fIc9RALp6t5mze/pub?gid=811902472&single=true&output=csv";
+
+// Messaggi di stato
 function mostraMessaggio(testo) {
   const messaggio = document.createElement("p");
   messaggio.textContent = testo;
   griglia.replaceChildren(messaggio);
 }
 
+// Lettura e conversione dei CSV
+async function leggiCSV(indirizzo, campi) {
+  const risposta = await fetch(indirizzo);
+
+  if (!risposta.ok) {
+    throw new Error("Errore nel caricamento del CSV");
+  }
+
+  const testo = await risposta.text();
+
+  const risultato = Papa.parse(testo, {
+    header: true,
+    skipEmptyLines: "greedy",
+    transformHeader: nome => nome.trim()
+  });
+
+  if (risultato.errors.length > 0) {
+    throw new Error("Errore nella lettura del CSV");
+  }
+
+  const intestazioni = risultato.meta.fields || [];
+
+  if (!campi.every(campo => intestazioni.includes(campo))) {
+    throw new Error("Colonne CSV mancanti o non valide");
+  }
+
+  return risultato.data;
+}
+
+// Caricamento del programma
 async function caricaProgramma() {
   mostraMessaggio("Caricamento del programma…");
 
   try {
-    const [rispostaEventi, rispostaSedi] = await Promise.all([
-      fetch("dati/eventi.json"),
-      fetch("dati/sedi.json")
+    const [eventi, sedi] = await Promise.all([
+      leggiCSV(indirizzoEventi, [
+        "id", "titolo", "data", "orario", "categoria",
+        "descrizione", "immagine", "immagine_alt", "sede_id"
+      ]),
+      leggiCSV(indirizzoSedi, ["id", "nome", "indirizzo"])
     ]);
-
-    if (!rispostaEventi.ok || !rispostaSedi.ok) {
-      throw new Error("Errore nel caricamento dei dati");
-    }
-
-    const eventi = await rispostaEventi.json();
-    const sedi = await rispostaSedi.json();
-
-    if (!Array.isArray(eventi) || !Array.isArray(sedi)) {
-      throw new Error("Formato dei dati non valido");
-    }
 
     if (eventi.length === 0) {
       mostraMessaggio("Nessun evento in programma.");
@@ -35,7 +63,12 @@ async function caricaProgramma() {
     griglia.replaceChildren();
 
     eventi.forEach(evento => {
-      const sede = sedi.find(s => s.id === evento.sede_id);
+
+      // Nel CSV gli identificativi sono stringhe
+      const sede = sedi.find(
+        s => Number(s.id) === Number(evento.sede_id)
+      );
+
       const nomeSede = sede ? sede.nome : "Sede da definire";
 
       const data = new Date(evento.data + "T00:00:00");
@@ -50,6 +83,7 @@ async function caricaProgramma() {
         dataFormattata.charAt(0).toUpperCase() +
         dataFormattata.slice(1);
 
+      // Creazione della scheda
       const scheda = document.createElement("article");
       scheda.className = "event-card";
 
@@ -88,7 +122,9 @@ async function caricaProgramma() {
 
   } catch (errore) {
     console.error(errore);
-    mostraMessaggio("Il programma non è disponibile.");
+    mostraMessaggio(
+      "Il programma non è disponibile. Riprova più tardi."
+    );
   }
 }
 
