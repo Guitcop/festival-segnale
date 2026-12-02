@@ -1,11 +1,6 @@
 
 const griglia = document.querySelector(".event-grid");
 
-// Link CSV pubblicati da Google Sheets
-const indirizzoEventi = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSE02_dbBHEq_uwr8SxnOp2wv_44OclEF9EY-tb1YossIU0jzD6TWYVmZYN--s8N6fIc9RALp6t5mze/pub?gid=483477551&single=true&output=csv";
-
-const indirizzoSedi = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSE02_dbBHEq_uwr8SxnOp2wv_44OclEF9EY-tb1YossIU0jzD6TWYVmZYN--s8N6fIc9RALp6t5mze/pub?gid=811902472&single=true&output=csv";
-
 // Messaggi di stato
 function mostraMessaggio(testo) {
   const messaggio = document.createElement("p");
@@ -13,47 +8,26 @@ function mostraMessaggio(testo) {
   griglia.replaceChildren(messaggio);
 }
 
-// Lettura e conversione dei CSV
-async function leggiCSV(indirizzo, campi) {
-  const risposta = await fetch(indirizzo);
-
-  if (!risposta.ok) {
-    throw new Error("Errore nel caricamento del CSV");
-  }
-
-  const testo = await risposta.text();
-
-  const risultato = Papa.parse(testo, {
-    header: true,
-    skipEmptyLines: "greedy",
-    transformHeader: nome => nome.trim()
-  });
-
-  if (risultato.errors.length > 0) {
-    throw new Error("Errore nella lettura del CSV");
-  }
-
-  const intestazioni = risultato.meta.fields || [];
-
-  if (!campi.every(campo => intestazioni.includes(campo))) {
-    throw new Error("Colonne CSV mancanti o non valide");
-  }
-
-  return risultato.data;
-}
-
-// Caricamento del programma
+// Caricamento dei dati da Supabase
 async function caricaProgramma() {
   mostraMessaggio("Caricamento del programma…");
 
   try {
-    const [eventi, sedi] = await Promise.all([
-      leggiCSV(indirizzoEventi, [
-        "id", "titolo", "data", "orario", "categoria",
-        "descrizione", "immagine", "immagine_alt", "sede_id"
-      ]),
-      leggiCSV(indirizzoSedi, ["id", "nome", "indirizzo"])
+    const [risultatoEventi, risultatoSedi] = await Promise.all([
+      database.from("eventi").select("*").order("id"),
+      database.from("sedi").select("*").order("id")
     ]);
+
+    if (risultatoEventi.error) {
+      throw risultatoEventi.error;
+    }
+
+    if (risultatoSedi.error) {
+      throw risultatoSedi.error;
+    }
+
+    const eventi = risultatoEventi.data;
+    const sedi = risultatoSedi.data;
 
     if (eventi.length === 0) {
       mostraMessaggio("Nessun evento in programma.");
@@ -63,13 +37,13 @@ async function caricaProgramma() {
     griglia.replaceChildren();
 
     eventi.forEach(evento => {
-
-      // Nel CSV gli identificativi sono stringhe
       const sede = sedi.find(
-        s => Number(s.id) === Number(evento.sede_id)
+        s => s.id === evento.sede_id
       );
 
-      const nomeSede = sede ? sede.nome : "Sede da definire";
+      const nomeSede = sede
+        ? sede.nome
+        : "Sede da definire";
 
       const data = new Date(evento.data + "T00:00:00");
 
@@ -121,7 +95,7 @@ async function caricaProgramma() {
     });
 
   } catch (errore) {
-    console.error(errore);
+    console.error("Errore Supabase:", errore);
     mostraMessaggio(
       "Il programma non è disponibile. Riprova più tardi."
     );

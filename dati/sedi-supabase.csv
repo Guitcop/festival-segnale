@@ -1,0 +1,4 @@
+﻿id,nome,luogo,indirizzo,immagine,immagine_alt,latitudine,longitudine
+1,Officina Nord — Sede centrale,Sede centrale,"Corso Duca degli Abruzzi 24, Torino",assets/luoghi/sede-centrale.jpg,"Facciata della sede centrale del Politecnico, con l’ingresso su corso Duca degli Abruzzi",45.0627483,7.6630648
+2,Spazio Forma — Sede al Valentino,Politecnico al Valentino,"Viale Mattioli 39, Torino",assets/luoghi/politecnico-valentino.jpg,"Cortile d’onore della sede del Politecnico al Valentino, fra le due ali porticate e la facciata centrale",45.05422,7.68535
+3,Cortile Comune — Sede di Mirafiori,Sede di Mirafiori,"Corso Luigi Settembrini 178, Torino",assets/luoghi/mirafiori.jpg,Centro del Design a Mirafiori: edificio vetrato illuminato sotto una grande struttura metallica rossa,45.03,7.61914
