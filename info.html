@@ -70,7 +70,9 @@
         <iframe id="mappa-sedi" title="Mappa delle tre sedi di riferimento per il festival Segnale a Torino" src="https://umap.openstreetmap.fr/it/map/segnale-sedi-del-festival-immaginario_1479665?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true#12/45.0465/7.6528"></iframe>
       </div>
       <p><a href="https://umap.openstreetmap.fr/it/map/segnale-sedi-del-festival-immaginario_1479665?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=true&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true#12/45.0465/7.6528">Visualizza la mappa a schermo intero</a></p>
-      <div class="venue-addresses">
+      
+<div class="venue-addresses" id="elenco-sedi">
+
         <article class="venue-address">
           <h3>Sede centrale</h3><p class="event-meta">Officina Nord nel progetto</p>
           <p>Corso Duca degli Abruzzi 24<br>Torino</p>
@@ -113,8 +115,13 @@
 
   </main>
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
-  <script src="galleria.js"></script>
-  <script src="meteo.js"></script>
+  
+<script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="database.js"></script>
+<script src="galleria.js"></script>
+<script src="sedi.js"></script>
+<script src="meteo.js"></script>
+
 </body>
 </html>
