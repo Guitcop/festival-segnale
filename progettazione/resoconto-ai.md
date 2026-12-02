@@ -168,3 +168,38 @@ Google Sheets, mantenendo lo schema Evento-Sede.
 
 L'AI mi ha fornito istruzioni passo dopo passo,
 che ho applicato e verificato durante il lavoro.
+
+## Esercizio 10 — Integrazione Supabase
+
+### Utilizzo dell'intelligenza artificiale
+
+Ho utilizzato ChatGPT come supporto per integrare
+Supabase nel sito del festival Segnale.
+
+L'IA mi ha aiutato a:
+- Configurare le tabelle `eventi` e `sedi`.
+- Comprendere le chiavi primarie ed esterne.
+- Configurare le policy RLS per la lettura pubblica.
+- Collegare il database al sito tramite JavaScript.
+- Generare dinamicamente gli eventi e le sedi.
+- Gestire i messaggi di caricamento e di errore.
+
+### Problemi e soluzioni
+
+Durante il lavoro ho verificato il caricamento
+dei dati e il funzionamento della galleria Swiper.
+
+Ho inoltre testato la modifica di una sede,
+le autorizzazioni RLS e il comportamento del
+sito con una chiave API non valida.
+
+Il test della chiave esterna non è stato completato.
+
+### Verifica finale
+
+Ho controllato che il programma mostri sei eventi,
+che la galleria contenga tre sedi e che le schede
+dei luoghi mostrino gli eventi associati.
+
+La mappa interattiva e il meteo continuano
+a funzionare indipendentemente da Supabase.

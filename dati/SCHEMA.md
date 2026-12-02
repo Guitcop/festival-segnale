@@ -3,42 +3,52 @@
 
 ## 1. Entità
 
-- Evento: rappresenta un appuntamento del festival Segnale.
-- Sede: rappresenta il luogo in cui si svolgono gli eventi.
+Il database Supabase contiene due entità:
 
-## 2. Campi, tipi ed esempi
+- Evento: rappresenta un appuntamento del festival.
+- Sede: rappresenta un luogo che ospita gli eventi.
+
+## 2. Campi e tipi
 
 ### Evento
 
 | Campo | Tipo | Esempio |
 |---|---|---|
-| id | Numero intero | 1 |
-| titolo | Testo | Lettere in movimento |
-| data | Testo (AAAA-MM-GG) | 2026-06-12 |
-| orario | Testo (HH:MM) | 10:00 |
-| categoria | Testo | Incontro |
-| descrizione | Testo | Un incontro sulla tipografia |
-| immagine | Testo | assets/lettere-in-movimento.svg |
-| immagine_alt | Testo | Lettere geometriche disposte su una griglia |
-| sede_id | Numero intero | 1 |
+| id | int8 | 1 |
+| titolo | text | Lettere in movimento |
+| data | text | 2026-06-12 |
+| orario | text | 10:00 |
+| categoria | text | Incontro |
+| descrizione | text | Un incontro sulla tipografia |
+| immagine | text | assets/lettere-in-movimento.svg |
+| immagine_alt | text | Lettere geometriche |
+| sede_id | int8 | 1 |
 
 ### Sede
 
 | Campo | Tipo | Esempio |
 |---|---|---|
-| id | Numero intero | 1 |
-| nome | Testo | Officina Nord — Sede centrale |
-| indirizzo | Testo | Corso Duca degli Abruzzi 24, Torino |
+| id | int8 | 1 |
+| nome | text | Officina Nord — Sede centrale |
+| luogo | text | Sede centrale |
+| indirizzo | text | Corso Duca degli Abruzzi 24, Torino |
+| immagine | text | assets/luoghi/sede-centrale.jpg |
+| immagine_alt | text | Facciata della sede centrale |
+| latitudine | float8 | 45.063 |
+| longitudine | float8 | 7.663 |
 
 ## 3. Chiavi
 
-- Chiave primaria di Evento: id.
-- Chiave primaria di Sede: id.
-- Chiave esterna di Evento: sede_id, che fa riferimento all'id della sede.
+- Evento.id: chiave primaria.
+- Sede.id: chiave primaria.
+- Evento.sede_id: chiave esterna che fa riferimento a Sede.id.
+
+La chiave esterna impedisce di associare un evento a una sede inesistente.
 
 ## 4. Relazione
 
-Una sede può ospitare zero o più eventi; ogni evento si svolge in una sola sede.
+Una sede può ospitare zero o più eventi.
+Ogni evento si svolge in una sola sede.
 
 ```mermaid
 erDiagram
@@ -47,7 +57,12 @@ erDiagram
     SEDE {
         int id PK
         string nome
+        string luogo
         string indirizzo
+        string immagine
+        string immagine_alt
+        float latitudine
+        float longitudine
     }
 
     EVENTO {
@@ -65,44 +80,52 @@ erDiagram
 
 ## 5. Quantità
 
-- 6 eventi nel file dati/eventi.json.
-- 3 sedi nel file dati/sedi.json.
+- 6 eventi nella tabella eventi.
+- 3 sedi nella tabella sedi.
 
+## 6. Gestione e sicurezza dei dati
 
-## 6. Aggiornamento dei dati
+I dati sono archiviati in un database PostgreSQL
+gestito attraverso Supabase.
 
-I dati del festival sono gestiti attraverso un documento Google Sheets chiamato "Segnale — Dati del festival".
+Il responsabile del progetto può modificare i dati
+direttamente nel Table Editor, senza effettuare
+nuovi commit Git.
 
-Il documento contiene tre schede:
-- eventi: contiene i sei eventi del festival.
-- sedi: contiene le tre sedi del festival.
-- notizie: contiene le notizie del Piemonte recuperate tramite un feed RSS di ANSA.
+La Row Level Security (RLS) è attiva su entrambe
+le tabelle.
 
-Ogni scheda è pubblicata sul web in formato CSV.
+Le policy SELECT e i permessi concessi al ruolo
+anon permettono la lettura pubblica dei dati,
+senza autorizzare la modifica da parte dei visitatori.
 
-Il responsabile del progetto può modificare direttamente le celle del foglio Google Sheets senza dover modificare il codice del sito o effettuare nuovi commit Git.
+## 7. Visualizzazione nel sito
 
-Il sito recupera i dati pubblicati tramite JavaScript e la funzione fetch.
+Il sito utilizza la libreria Supabase JavaScript
+per recuperare i dati dal database.
 
-I file JSON originali sono conservati nella repository come riferimento.
+### Programma
 
-## 7. Visualizzazione nella pagina
+La pagina programma.html genera automaticamente
+le sei schede degli eventi, mostrando titoli,
+date, orari, descrizioni, immagini e sedi.
 
-La pagina programma.html mostra sei schede di eventi generate automaticamente tramite JavaScript.
+### Info e luoghi
 
-Il file programma.js recupera i dati CSV pubblicati da Google Sheets e li converte in oggetti JavaScript utilizzando la libreria Papa Parse.
+La pagina info.html utilizza gli stessi dati
+per generare la galleria fotografica e le schede
+delle tre sedi, con indirizzi, indicazioni
+ed eventi ospitati.
 
-Ogni scheda presenta:
-- Data e orario.
-- Categoria.
-- Titolo e descrizione.
-- Immagine e testo alternativo.
-- Nome della sede corrispondente.
+La mappa uMap e il meteo Open-Meteo restano indipendenti.
 
-La relazione tra gli eventi e le sedi viene mantenuta attraverso il campo sede_id.
+## 8. Gestione degli errori
 
-Se una sede non viene trovata, il programma mostra "Sede da definire".
+Il sito prevede messaggi per:
 
-Se i dati non sono disponibili, viene visualizzato un messaggio di errore.
+- Caricamento dei dati.
+- Tabelle senza risultati.
+- Errori di connessione o autorizzazione.
 
-Le modifiche effettuate nel foglio Google Sheets vengono visualizzate sul sito dopo l'aggiornamento dei dati pubblicati.
+Le modifiche ai dati vengono visualizzate
+aggiornando le pagine del sito.
